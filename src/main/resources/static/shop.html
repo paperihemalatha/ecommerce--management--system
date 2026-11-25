@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - E-Commerce</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: #1f2937;
+            background: #f4f6f9;
+        }
+
+        header {
+            padding: 22px 40px;
+            color: white;
+            background: #1f2937;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 32px;
+        }
+
+        header p {
+            margin: 8px 0 0;
+        }
+
+        .header-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 12px;
+        }
+
+        .top-actions,
+        .account-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .cart-button,
+        .customer-avatar,
+        .account-links a {
+            border: 0;
+            border-radius: 7px;
+            color: white;
+            font-size: 16px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .cart-button {
+            padding: 12px 18px;
+            background: #2563eb;
+        }
+
+        .customer-avatar {
+            width: 44px;
+            height: 44px;
+            border: 2px solid white;
+            border-radius: 50%;
+            background: #f97316;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .account-links a {
+            padding: 9px 14px;
+            background: #374151;
+        }
+
+        .account-links a:hover {
+            background: #4b5563;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .shop-filters {
+            display: flex;
+            gap: 12px;
+            margin: 18px 0;
+        }
+
+        .shop-filters input,
+        .shop-filters select,
+        .review-section select,
+        .review-section textarea {
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        .shop-filters input {
+            flex: 1;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        #recommendations,
+        #recentlyViewed {
+            grid-template-columns: repeat(auto-fit, minmax(240px, 320px));
+        }
+
+        .product-card {
+            padding: 18px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 190px;
+            margin-bottom: 12px;
+            object-fit: contain;
+        }
+
+        .price {
+            margin-bottom: 14px;
+            color: #16a34a;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .product-card button,
+        .quantity-controls button,
+        .cart-summary button {
+            padding: 8px 12px;
+            border: 0;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .product-card button,
+        .cart-summary button {
+            color: white;
+            background: #2563eb;
+        }
+
+        .product-card .wishlist-button {
+            margin-left: 8px;
+            border: 1px solid #e11d48;
+            color: #e11d48;
+            background: white;
+        }
+
+        .product-card .details-button {
+            margin-top: 8px;
+            color: white;
+            background: #374151;
+        }
+
+        .cart-panel,
+        .wishlist-panel {
+            display: none;
+            max-width: 1100px;
+            margin: 22px auto;
+            padding: 22px;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 90px minmax(100px, 1fr) auto auto;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .quantity-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-controls button {
+            background: #e5e7eb;
+        }
+
+        .cart-line-total {
+            min-width: 100px;
+            text-align: right;
+        }
+
+        .cart-summary {
+            margin-top: 18px;
+            text-align: right;
+        }
+
+        .review-section {
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .review-section select,
+        .review-section textarea {
+            width: 100%;
+            margin: 6px 0;
+        }
+
+        .review-section textarea {
+            min-height: 65px;
+            resize: vertical;
+        }
+
+        .review-section button {
+            padding: 8px 12px;
+            border: 0;
+            border-radius: 5px;
+            color: white;
+            background: #2563eb;
+            cursor: pointer;
+        }
+
+        .review-list {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #0008;
+        }
+
+        .modal-content {
+            position: relative;
+            width: min(100%, 500px);
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 24px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 8px 30px #0003;
+        }
+
+        .modal-content img {
+            display: block;
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            border: 0;
+            background: transparent;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 650px) {
+            header {
+                padding: 20px;
+            }
+
+            .header-content {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .header-actions {
+                width: 100%;
+                align-items: flex-end;
+            }
+
+            .top-actions,
+            .account-links {
+                flex-wrap: wrap;
+            }
+
+            .shop-filters {
+                flex-direction: column;
+            }
+
+            .cart-panel,
+            .wishlist-panel {
+                margin: 16px;
+            }
+
+            .cart-item {
+                grid-template-columns: 60px 1fr;
+            }
+
+            .cart-item img {
+                width: 55px;
+                height: 55px;
+            }
+
+            .quantity-controls,
+            .cart-line-total {
+                grid-column: 2;
+            }
+
+            .cart-line-total {
+                text-align: left;
+            }
+
+            #recommendations,
+            #recentlyViewed {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <div class="header-content">
+        <div>
+            <h1>🛒 E-Commerce Store</h1>
+            <p>Browse our products</p>
+        </div>
+
+        <div class="header-actions">
+            <div class="top-actions">
+                <button class="cart-button" type="button" onclick="toggleCart()">
+                    🛒 Cart (<span id="cartCount">0</span>)
+                </button>
+
+                <button class="cart-button" type="button" onclick="toggleWishlistPanel()">
+                    ❤️ Saved (<span id="wishlistCount">0</span>)
+                </button>
+
+                <button
+                        id="customerAvatar"
+                        class="customer-avatar"
+                        type="button"
+                        aria-label="Open profile"
+                        onclick="window.location.href='/my-orders.html'">
+
+                </button>
+            </div>
+
+            <nav class="account-links" aria-label="Account">
+                <a id="logoutLink" href="#" onclick="logoutCustomer(); return false;">Log Out</a>
+                <a id="registerLink" href="/register.html">Register</a>
+                <a id="loginLink" href="/login.html">Login</a>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<section id="cartPanel" class="cart-panel">
+    <h2>Your Cart</h2>
+    <div id="cartItems">Your cart is empty.</div>
+    <div class="cart-summary">
+        <p>Total items: <strong id="cartTotalItems">0</strong></p>
+        <p>Total cost: ₹<strong id="cartTotalCost">0</strong></p>
+
+        <div>
+            <label for="couponCode">Coupon code:</label>
+            <input id="couponCode" type="text" placeholder="Try SAVE10">
+            <button type="button" onclick="applyCoupon()">Apply</button>
+            <p id="couponMessage"></p>
+        </div>
+
+        <p>Discount: ₹<strong id="discountAmount">0</strong></p>
+        <p>Amount to pay: ₹<strong id="finalTotal">0</strong></p>
+
+        <button type="button" onclick="checkout()">Place Order</button>
+    </div>
+
+</section>
+
+<section id="wishlistPanel" class="wishlist-panel">
+    <h2>❤️ My Wishlist</h2>
+    <div id="wishlistItems">You have not saved any products yet.</div>
+</section>
+
+<main>
+    <h2>Products</h2>
+
+    <div class="shop-filters">
+        <input
+                id="productSearch"
+                type="search"
+                placeholder="Search products..."
+                oninput="filterProducts()">
+
+        <select id="categoryFilter" onchange="filterProducts()">
+            <option value="">All categories</option>
+        </select>
+    </div>
+
+    <div id="products" class="products">Loading products...</div>
+    <p id="noProductsMessage" style="display: none;">
+        No products match your search.
+    </p>
+
+    <section id="recommendationsSection" style="display: none; margin-top: 35px;">
+        <h2>✨ You May Also Like</h2>
+        <div id="recommendations" class="products"></div>
+    </section>
+    <section id="compareSection" style="display: none; margin-top: 35px;">
+        <h2>⚖️ Product Comparison</h2>
+        <div id="compareProducts" class="products"></div>
+    </section>
+
+    <section id="recentlyViewedSection" style="display: none; margin-top: 35px;">
+        <h2>🕘 Recently Viewed</h2>
+        <div id="recentlyViewed" class="products"></div>
+    </section>
+</main>
+
+<div id="productModal" class="modal" onclick="closeProductDetails(event)">
+    <div class="modal-content" role="dialog" aria-modal="true"
+         aria-labelledby="detailName">
+        <button class="modal-close" type="button"
+                aria-label="Close" onclick="closeProductDetails()">
+            &times;
+        </button>
+        <img id="detailImage" alt="">
+        <h2 id="detailName"></h2>
+        <p id="detailCategory"></p>
+        <p id="detailPrice" class="price"></p>
+        <button id="detailAddToCart" type="button">Add to Cart</button>
+    </div>
+</div>
+
+<script>
+    let productsCache = [];
+
+    function logoutCustomer() {
+        localStorage.removeItem("customerId");
+        localStorage.removeItem("customerName");
+        window.location.href = "/login.html";
+    }
+
+    function updateAccountDisplay() {
+        const customerName = localStorage.getItem("customerName");
+        const avatar = document.getElementById("customerAvatar");
+        const loggedIn = Boolean(customerName && customerName.trim());
+
+        avatar.textContent = loggedIn
+            ? customerName.trim().charAt(0).toUpperCase()
+            : "P";
+
+        document.getElementById("logoutLink").style.display =
+            loggedIn ? "inline-block" : "none";
+        document.getElementById("registerLink").style.display = "inline-block";
+        document.getElementById("loginLink").style.display =
+            loggedIn ? "none" : "inline-block";
+    }
+
+    function getWishlist() {
+        return JSON.parse(localStorage.getItem("wishlist") || "[]")
+            .map(Number);
+    }
+
+    function isInWishlist(productId) {
+        return getWishlist().includes(Number(productId));
+    }
+
+    function toggleWishlist(productId) {
+        let wishlist = getWishlist();
+        productId = Number(productId);
+
+        if (wishlist.includes(productId)) {
+            wishlist = wishlist.filter(id => id !== productId);
+        } else {
+            wishlist.push(productId);
+        }
+
+        localStorage.setItem("wishlist", JSON.stringify(wishlist));
+        document.getElementById("wishlistCount").textContent = wishlist.length;
+
+        loadProducts();
+
+        if (document.getElementById("wishlistPanel").style.display === "block") {
+            showWishlist();
+        }
+    }
+
+    function toggleWishlistPanel() {
+        const panel = document.getElementById("wishlistPanel");
+        const cartPanel = document.getElementById("cartPanel");
+        const main = document.querySelector("main");
+        const openingWishlist = panel.style.display !== "block";
+
+        panel.style.display = openingWishlist ? "block" : "none";
+        cartPanel.style.display = "none";
+        main.style.display = openingWishlist ? "none" : "block";
+
+        if (openingWishlist) {
+            showWishlist();
+        }
+    }
+
+    function showWishlist() {
+        const savedIds = getWishlist();
+
+        fetch("/products")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Could not load products.");
+                }
+                return response.json();
+            })
+            .then(products => {
+                const savedProducts = products.filter(product =>
+                    savedIds.includes(Number(product.id))
+                );
+                const container = document.getElementById("wishlistItems");
+
+                if (savedProducts.length === 0) {
+                    container.textContent = "You have not saved any products yet.";
+                    return;
+                }
+
+                container.innerHTML = savedProducts.map(product => `
+                    <div class="product-card">
+                        ${product.imageUrl
+                            ? `<img src="${product.imageUrl}" alt="${product.name || "Product"}">`
+                            : ""}
+                        <h3>${product.name || "Product"}</h3>
+                        <p>₹${Number(product.price || 0).toLocaleString("en-IN")}</p>
+                        <button type="button"
+                            onclick="addToCart(${Number(product.id)})">
+                            Add to Cart
+                        </button>
+                        <button class="wishlist-button" type="button"
+                            onclick="toggleWishlist(${Number(product.id)})">
+                            Remove
+                        </button>
+                    </div>
+                `).join("");
+            })
+            .catch(error => {
+                console.error("Could not load wishlist:", error);
+                document.getElementById("wishlistItems").textContent =
+                    "Could not load your saved products.";
+            });
+    }
+
+    function toggleCart() {
+        const cartPanel = document.getElementById("cartPanel");
+        const wishlistPanel = document.getElementById("wishlistPanel");
+        const main = document.querySelector("main");
+        const openingCart = cartPanel.style.display !== "block";
+
+        cartPanel.style.display = openingCart ? "block" : "none";
+        wishlistPanel.style.display = "none";
+        main.style.display = openingCart ? "none" : "block";
+    }
+
+    function getProductReviews(productId) {
+        return JSON.parse(localStorage.getItem("reviews-" + productId) || "[]");
+    }
+
+    function escapeReviewText(text) {
+        return text.replace(/[&<>"']/g, character => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[character]);
+    }
+
+    function displayProductReviews(productId) {
+        const list = document.getElementById("reviewList-" + productId);
+        const averageDisplay =
+            document.getElementById("averageRating-" + productId);
+
+        if (!list || !averageDisplay) return;
+
+        const reviews = getProductReviews(productId);
+
+        if (reviews.length === 0) {
+            averageDisplay.textContent = "No ratings yet.";
+            list.textContent = "No reviews yet.";
+            return;
+        }
+
+        const average =
+            reviews.reduce((total, review) =>
+                total + Number(review.rating), 0) / reviews.length;
+
+        averageDisplay.textContent =
+            `⭐ ${average.toFixed(1)} / 5 (${reviews.length} reviews)`;
+
+        list.innerHTML = reviews.map(review => `
+            <p>
+                <strong>${"★".repeat(Number(review.rating))}</strong>
+                ${escapeReviewText(String(review.text || ""))}
+            </p>
+        `).join("");
+    }
+
+    function submitReview(productId) {
+        const rating = Number(
+            document.getElementById("reviewRating-" + productId).value
+        );
+        const text = document.getElementById("reviewText-" + productId)
+            .value.trim();
+
+        if (!text) {
+            alert("Please write a review first.");
+            return;
+        }
+
+        const reviews = getProductReviews(productId);
+        reviews.push({ rating: rating, text: text });
+
+        localStorage.setItem(
+            "reviews-" + productId,
+            JSON.stringify(reviews)
+        );
+
+        document.getElementById("reviewText-" + productId).value = "";
+        displayProductReviews(productId);
+    }
+
+    function filterProducts() {
+        const searchText = document.getElementById("productSearch")
+            .value.trim().toLowerCase();
+        const selectedCategory = document.getElementById("categoryFilter")
+            .value.toLowerCase();
+
+        let visibleCount = 0;
+
+        document.querySelectorAll("#products .product-card").forEach(card => {
+            const nameElement = card.querySelector("h3");
+            const categoryElement = card.querySelector("p");
+
+            const name = nameElement
+                ? nameElement.textContent.toLowerCase()
+                : "";
+            const category = categoryElement
+                ? categoryElement.textContent.toLowerCase()
+                : "";
+
+            const matchesName = name.includes(searchText);
+            const matchesCategory =
+                !selectedCategory || category === selectedCategory;
+            const isVisible = matchesName && matchesCategory;
+
+            card.style.display = isVisible ? "" : "none";
+            if (isVisible) visibleCount++;
+        });
+
+        document.getElementById("noProductsMessage").style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+
+    function populateCategories(products) {
+        const select = document.getElementById("categoryFilter");
+        select.innerHTML = '<option value="">All categories</option>';
+
+        const categories = [
+            ...new Set(products.map(product =>
+                (product.category || "").trim()
+            ).filter(Boolean))
+        ].sort();
+
+        categories.forEach(category => {
+            const option = document.createElement("option");
+            option.value = category.toLowerCase();
+            option.textContent = category;
+            select.appendChild(option);
+        });
+    }
+
+    function renderRecommendations(products) {
+        const section = document.getElementById("recommendationsSection");
+        const container = document.getElementById("recommendations");
+        const savedIds = getWishlist();
+
+        const savedProducts = products.filter(product =>
+            savedIds.includes(Number(product.id))
+        );
+
+        if (savedProducts.length === 0) {
+            section.style.display = "none";
+            return;
+        }
+
+        const savedCategories = savedProducts
+            .map(product => (product.category || "").trim().toLowerCase())
+            .filter(Boolean);
+
+        const recommendations = products
+            .filter(product =>
+                !savedIds.includes(Number(product.id)) &&
+                savedCategories.includes(
+                    (product.category || "").trim().toLowerCase()
+                )
+            )
+            .slice(0, 4);
+
+        section.style.display = "block";
+
+        if (recommendations.length === 0) {
+            container.textContent =
+                "No more products in the categories you saved.";
+            return;
+        }
+
+        container.innerHTML = recommendations.map(product => `
+            <article class="product-card">
+                ${product.imageUrl
+                    ? `<img src="${product.imageUrl}" alt="${product.name || "Product"}">`
+                    : ""}
+                <h3>${product.name || "Product"}</h3>
+                <p>${product.category || "No category"}</p>
+                <div class="price">
+                    ₹${Number(product.price || 0).toLocaleString("en-IN")}
+                </div>
+                <button type="button"
+                    onclick="addToCart(${Number(product.id)})">
+                    Add to Cart
+                </button>
+                <button class="wishlist-button" type="button"
+                    onclick="toggleWishlist(${Number(product.id)})">
+                    ♡ Save
+                </button>
+                <br>
+                <button class="details-button" type="button"
+                    onclick="openProductDetails(${Number(product.id)})">
+                    View Details
+                </button>
+            </article>
+        `).join("");
+    }
+
+    function renderRecentlyViewed() {
+        const section = document.getElementById("recentlyViewedSection");
+        const container = document.getElementById("recentlyViewed");
+        const viewedIds = JSON.parse(
+            localStorage.getItem("recentlyViewed") || "[]"
+        ).map(Number);
+
+        const viewedProducts = viewedIds
+            .map(id => productsCache.find(product =>
+                Number(product.id) === id
+            ))
+            .filter(Boolean);
+
+        if (viewedProducts.length === 0) {
+            section.style.display = "none";
+            return;
+        }
+
+        section.style.display = "block";
+        container.innerHTML = viewedProducts.map(product => `
+            <article class="product-card">
+                ${product.imageUrl
+                    ? `<img src="${product.imageUrl}" alt="${product.name || "Product"}">`
+                    : ""}
+                <h3>${product.name || "Product"}</h3>
+                <p>${product.category || "No category"}</p>
+                <div class="price">
+                    ₹${Number(product.price || 0).toLocaleString("en-IN")}
+                </div>
+                <button type="button"
+                    onclick="openProductDetails(${Number(product.id)})">
+                    View Details
+                </button>
+                <button type="button"
+                    onclick="addToCart(${Number(product.id)})">
+                    Add to Cart
+                </button>
+            </article>
+        `).join("");
+    }
+
+    function openProductDetails(productId) {
+        const product = productsCache.find(item =>
+            Number(item.id) === Number(productId)
+        );
+
+        if (!product) return;
+
+        let viewedIds = JSON.parse(
+            localStorage.getItem("recentlyViewed") || "[]"
+        ).map(Number);
+
+        viewedIds = viewedIds.filter(id => id !== Number(productId));
+        viewedIds.unshift(Number(productId));
+        viewedIds = viewedIds.slice(0, 4);
+
+        localStorage.setItem("recentlyViewed", JSON.stringify(viewedIds));
+        renderRecentlyViewed();
+
+        const image = document.getElementById("detailImage");
+        image.src = product.imageUrl || "";
+        image.alt = product.name || "Product";
+        image.style.display = product.imageUrl ? "block" : "none";
+
+        document.getElementById("detailName").textContent =
+            product.name || "Product";
+        document.getElementById("detailCategory").textContent =
+            product.category || "No category";
+        document.getElementById("detailPrice").textContent =
+            "₹" + Number(product.price || 0).toLocaleString("en-IN");
+        document.getElementById("detailAddToCart").onclick = () => {
+            addToCart(Number(product.id));
+            closeProductDetails();
+        };
+
+        document.getElementById("productModal").style.display = "flex";
+    }
+
+    function closeProductDetails(event) {
+        if (event && event.target !== document.getElementById("productModal")) {
+            return;
+        }
+
+        document.getElementById("productModal").style.display = "none";
+    }
+    function getCompareIds() {
+    return JSON.parse(localStorage.getItem("compareProducts") || "[]")
+        .map(Number);
+}
+
+function isInCompare(productId) {
+    return getCompareIds().includes(Number(productId));
+}
+
+function toggleCompare(productId) {
+    let compareIds = getCompareIds();
+    productId = Number(productId);
+
+    if (compareIds.includes(productId)) {
+        compareIds = compareIds.filter(id => id !== productId);
+    } else {
+        if (compareIds.length >= 3) {
+            alert("You can compare up to 3 products.");
+            return;
+        }
+        compareIds.push(productId);
+    }
+
+    localStorage.setItem("compareProducts", JSON.stringify(compareIds));
+    loadProducts();
+}
+
+function renderComparison(products) {
+    const section = document.getElementById("compareSection");
+    const container = document.getElementById("compareProducts");
+    const compareIds = getCompareIds();
+
+    if (compareIds.length === 0) {
+        section.style.display = "none";
+        return;
+    }
+
+    section.style.display = "block";
+
+    const selectedProducts = compareIds
+        .map(id => products.find(product => Number(product.id) === id))
+        .filter(Boolean);
+
+    if (selectedProducts.length < 2) {
+        container.innerHTML =
+            "<p>Select one more product to compare side by side.</p>";
+        return;
+    }
+
+    container.innerHTML = selectedProducts.map(product => `
+        <article class="product-card">
+            ${product.imageUrl
+                ? `<img src="${product.imageUrl}" alt="${product.name || "Product"}">`
+                : ""}
+            <h3>${product.name || "Product"}</h3>
+            <p><strong>Category:</strong> ${product.category || "None"}</p>
+            <p><strong>Price:</strong>
+                ₹${Number(product.price || 0).toLocaleString("en-IN")}
+            </p>
+            <button type="button"
+                onclick="addToCart(${Number(product.id)})">
+                Add to Cart
+            </button>
+            <button class="wishlist-button" type="button"
+                onclick="toggleCompare(${Number(product.id)})">
+                Remove
+            </button>
+        </article>
+    `).join("");
+}
+
+    function loadProducts() {
+        fetch("/products")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Could not load products.");
+                }
+                return response.json();
+            })
+            .then(products => {
+                const container = document.getElementById("products");
+
+                if (!Array.isArray(products) || products.length === 0) {
+                    container.textContent = "No products available.";
+                    document.getElementById("recommendationsSection")
+                        .style.display = "none";
+                    return;
+                }
+
+                productsCache = products;
+                populateCategories(products);
+
+                container.innerHTML = products.map(product => `
+                    <article class="product-card">
+                        ${product.imageUrl
+                            ? `<img src="${product.imageUrl}" alt="${product.name || "Product"}">`
+                            : ""}
+                        <h3>${product.name || "Product"}</h3>
+                        <p>${product.category || "No category"}</p>
+                        <div class="price">
+                            ₹${Number(product.price || 0).toLocaleString("en-IN")}
+                        </div>
+                        <button type="button"
+                            onclick="addToCart(${Number(product.id)})">
+                            Add to Cart
+                        </button>
+                        <button class="wishlist-button" type="button"
+                            onclick="toggleWishlist(${Number(product.id)})">
+                            ${isInWishlist(product.id) ? "❤️ Saved" : "♡ Save"}
+                        </button>
+                        <br>
+                        <button class="details-button" type="button"
+                            onclick="openProductDetails(${Number(product.id)})">
+                            View Details
+                        </button>
+
+                        <button class="details-button" type="button"
+    onclick="toggleCompare(${Number(product.id)})">
+    ${isInCompare(product.id) ? "✓ Selected" : "⚖️ Compare"}
+</button>
+
+                        <div class="review-section">
+                            <strong>Customer reviews</strong>
+                            <div id="averageRating-${product.id}"></div>
+                            <div id="reviewList-${product.id}"
+                                 class="review-list"></div>
+
+                            <label for="reviewRating-${product.id}">
+                                Your rating:
+                            </label>
+                            <select id="reviewRating-${product.id}">
+                                <option value="5">★★★★★ — 5 stars</option>
+                                <option value="4">★★★★ — 4 stars</option>
+                                <option value="3">★★★ — 3 stars</option>
+                                <option value="2">★★ — 2 stars</option>
+                                <option value="1">★ — 1 star</option>
+                            </select>
+
+                            <textarea id="reviewText-${product.id}"
+                                placeholder="Write a review"></textarea>
+
+                            <button type="button"
+                                onclick="submitReview(${Number(product.id)})">
+                                Submit Review
+                            </button>
+                        </div>
+                    </article>
+                `).join("");
+
+                products.forEach(product =>
+                    displayProductReviews(product.id)
+                );
+
+                renderRecommendations(products);
+                renderRecentlyViewed();
+                renderComparison(products);
+                filterProducts();
+            })
+            .catch(error => {
+                console.error("Could not load products:", error);
+                document.getElementById("products").textContent =
+                    "Could not load products. Please refresh the page.";
+            });
+    }
+
+   async function addToCart(productId) {
+    try {
+        const response = await fetch("/products");
+        if (!response.ok) throw new Error("Could not check product stock.");
+
+        const products = await response.json();
+        const product = products.find(p => Number(p.id) === Number(productId));
+
+        if (!product) {
+            alert("Product not found.");
+            return;
+        }
+
+        const stock = Number(product.stockQuantity) || 0;
+        if (stock <= 0) {
+            alert("This product is out of stock.");
+            return;
+        }
+
+        const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+        const item = cart.find(cartItem =>
+            Number(cartItem.id) === Number(productId)
+        );
+
+        if (item) {
+            if (item.quantity >= stock) {
+                alert(`Only ${stock} available in stock.`);
+                return;
+            }
+            item.quantity += 1;
+        } else {
+            cart.push({ id: Number(productId), quantity: 1 });
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+        renderCart();
+    } catch (error) {
+        console.error(error);
+        alert("Could not check product stock. Please try again.");
+    }
+}
+
+async function changeQuantity(productId, amount) {
+    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+    const item = cart.find(cartItem =>
+        Number(cartItem.id) === Number(productId)
+    );
+
+    if (!item) return;
+
+    if (amount > 0) {
+        try {
+            const response = await fetch("/products");
+            if (!response.ok) throw new Error("Could not check product stock.");
+
+            const products = await response.json();
+            const product = products.find(p => Number(p.id) === Number(productId));
+            const stock = Number(product?.stockQuantity) || 0;
+
+            if (item.quantity >= stock) {
+                alert(`Only ${stock} available in stock.`);
+                return;
+            }
+        } catch (error) {
+            console.error(error);
+            alert("Could not check product stock. Please try again.");
+            return;
+        }
+    }
+
+    item.quantity += amount;
+
+    const updatedCart = cart.filter(cartItem => cartItem.quantity > 0);
+    localStorage.setItem("cart", JSON.stringify(updatedCart));
+    renderCart();
+}
+    function applyCoupon() {
+    const code = document.getElementById("couponCode")
+        .value.trim().toUpperCase();
+    const message = document.getElementById("couponMessage");
+
+    if (code === "SAVE10") {
+        localStorage.setItem("appliedCoupon", "SAVE10");
+        message.textContent = "Coupon applied: 10% off!";
+        message.style.color = "green";
+        renderCart();
+    } else {
+        localStorage.removeItem("appliedCoupon");
+        message.textContent = "Invalid coupon. Try SAVE10.";
+        message.style.color = "red";
+        renderCart();
+    }
+}
+
+function getCouponDiscount(total) {
+    return localStorage.getItem("appliedCoupon") === "SAVE10"
+        ? total * 0.10
+        : 0;
+}
+
+    function renderCart() {
+        const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+        const cartItems = document.getElementById("cartItems");
+
+        const totalItems = cart.reduce(
+            (total, item) => total + item.quantity,
+            0
+        );
+
+        document.getElementById("cartCount").textContent = totalItems;
+        document.getElementById("cartTotalItems").textContent = totalItems;
+
+        if (cart.length === 0) {
+            cartItems.textContent = "Your cart is empty.";
+            document.getElementById("cartTotalCost").textContent = "0";
+            return;
+        }
+
+        fetch("/products")
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Could not load cart products.");
+                }
+                return response.json();
+            })
+            .then(products => {
+                let totalCost = 0;
+
+                cartItems.innerHTML = cart.map(item => {
+                    const product = products.find(productItem =>
+                        Number(productItem.id) === Number(item.id)
+                    );
+
+                    if (!product) return "";
+
+                    const lineTotal =
+                        Number(product.price) * item.quantity;
+                    totalCost += lineTotal;
+
+                    return `
+                        <div class="cart-item">
+                            ${product.imageUrl
+                                ? `<img src="${product.imageUrl}" alt="${product.name || "Product"}">`
+                                : `<span></span>`}
+                            <strong>${product.name || "Product"}</strong>
+                            <span class="quantity-controls">
+                                <button type="button"
+                                    onclick="changeQuantity(${Number(item.id)}, -1)">−</button>
+                                <span>${item.quantity}</span>
+                                <button type="button"
+                                    onclick="changeQuantity(${Number(item.id)}, 1)">+</button>
+                            </span>
+                            <strong class="cart-line-total">
+                                ₹${lineTotal.toLocaleString("en-IN")}
+                            </strong>
+                        </div>
+                    `;
+                }).join("");
+
+             const discount = getCouponDiscount(totalCost);
+
+document.getElementById("cartTotalCost").textContent =
+    totalCost.toLocaleString("en-IN");
+document.getElementById("discountAmount").textContent =
+    discount.toLocaleString("en-IN");
+document.getElementById("finalTotal").textContent =
+    (totalCost - discount).toLocaleString("en-IN");
+            })
+            .catch(error => {
+                console.error("Could not load cart products:", error);
+                cartItems.textContent = "Could not load cart items.";
+            });
+    }
+
+  async function checkout() {
+    const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+
+    if (cart.length === 0) {
+        alert("Your cart is empty.");
+        return;
+    }
+
+    const customerName = localStorage.getItem("customerName");
+
+    if (!customerName) {
+        alert("Please log in before placing an order.");
+        window.location.href = "/login.html";
+        return;
+    }
+
+    try {
+        const productsResponse = await fetch("/products");
+        if (!productsResponse.ok) {
+            throw new Error("Could not load products.");
+        }
+
+        const products = await productsResponse.json();
+
+        // Check every cart item before placing any orders.
+        for (const item of cart) {
+            const product = products.find(
+                p => Number(p.id) === Number(item.id)
+            );
+
+            if (!product) {
+                throw new Error("A cart product could not be found.");
+            }
+
+            if (Number(item.quantity) > Number(product.stockQuantity)) {
+                throw new Error(
+                    `Not enough stock for ${product.name}. Available: ${product.stockQuantity}.`
+                );
+            }
+        }
+
+        const orderDate = new Date().toISOString().split("T")[0];
+        const discount = localStorage.getItem("appliedCoupon") === "SAVE10"
+            ? 0.9
+            : 1;
+
+        for (const item of cart) {
+            const product = products.find(
+                p => Number(p.id) === Number(item.id)
+            );
+
+            const orderResponse = await fetch("/orders", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    customerName: customerName,
+                    productName: product.name,
+                    productId: product.id,
+                    quantity: item.quantity,
+                    totalPrice: Number(product.price) * item.quantity * discount,
+                    status: "Pending",
+                    orderDate: orderDate
+                })
+            });
+
+            if (!orderResponse.ok) {
+                throw new Error("Could not save the order.");
+            }
+
+            // Save the reduced stock for this product.
+
+        }
+
+        localStorage.removeItem("cart");
+        localStorage.removeItem("appliedCoupon");
+        renderCart();
+
+        alert("Your order was placed successfully!");
+
+        document.getElementById("cartPanel").style.display = "none";
+        document.querySelector("main").style.display = "block";
+    } catch (error) {
+        console.error("Checkout error:", error);
+        alert(error.message || "Could not place the order. Please try again.");
+    }
+}
+
+    updateAccountDisplay();
+    document.getElementById("wishlistCount").textContent =
+        getWishlist().length;
+    loadProducts();
+    renderCart();
+</script>
+</body>
+</html>

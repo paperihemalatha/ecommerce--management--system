@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Categories - E-Commerce Management System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: #1f2937;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .header p {
+            margin: 6px 0 15px;
+            color: #d1d5db;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 10px;
+        }
+
+        .navigation a {
+            color: white;
+            text-decoration: none;
+            background: #374151;
+            padding: 9px 15px;
+            border-radius: 6px;
+        }
+
+        .navigation a:hover {
+            background: #4b5563;
+        }
+
+        /* Main */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .top-section h2 {
+            margin: 0;
+        }
+
+        .category-count {
+            color: #777;
+            margin-top: 5px;
+        }
+
+        /* Add button */
+        .add-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .add-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* Add form */
+        .form-box {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #ddd;
+            margin-bottom: 25px;
+        }
+
+        .form-box h3 {
+            margin-top: 0;
+        }
+
+        .form-box input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .save-btn {
+            background: #16a34a;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            background: #6b7280;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 5px;
+        }
+
+        /* Search */
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        /* Categories */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        .category-card h3 {
+            margin: 0 0 8px;
+            color: #1f2937;
+        }
+
+        .category-id {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        .edit-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .edit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+
+        .empty-message {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            color: #777;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 20px;
+            }
+
+            .container {
+                margin: 25px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+
+    <h1>🛒 E-Commerce Management System</h1>
+
+    <p>Category Management</p>
+
+    <div class="navigation">
+        <a href="/dashboard">🏠 Dashboard</a>
+        <a href="/">📦 Products</a>
+        <a href="/categories-page">📂 Categories</a>
+    </div>
+
+</div>
+
+
+<div class="container">
+
+    <div class="top-section">
+
+        <div>
+            <h2>Categories</h2>
+
+            <div class="category-count">
+                Total Categories:
+                <strong id="categoryCount">0</strong>
+            </div>
+        </div>
+
+        <button class="add-btn" onclick="showAddForm()">
+            ➕ Add Category
+        </button>
+
+    </div>
+
+
+    <!-- Add Category Form -->
+
+    <div class="form-box" id="addForm">
+
+        <h3>Add New Category</h3>
+
+        <input
+                type="text"
+                id="categoryName"
+                placeholder="Enter category name">
+
+        <button class="save-btn" onclick="addCategory()">
+            Save Category
+        </button>
+
+        <button class="cancel-btn" onclick="hideAddForm()">
+            Cancel
+        </button>
+
+    </div>
+
+
+    <!-- Search -->
+
+    <div class="search-box">
+
+        <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search categories..."
+                oninput="searchCategories()">
+
+    </div>
+
+
+    <!-- Category Cards -->
+
+    <div id="categories" class="categories"></div>
+
+</div>
+
+
+<script>
+
+    let allCategories = [];
+
+
+    // Load categories
+    function loadCategories() {
+
+        fetch("/categories")
+
+            .then(response => response.json())
+
+            .then(categories => {
+
+                allCategories = categories;
+
+                document.getElementById("categoryCount")
+                    .textContent = categories.length;
+
+                displayCategories(categories);
+
+            })
+
+            .catch(error => {
+
+                console.error("Error loading categories:", error);
+
+            });
+    }
+
+
+    // Display categories
+    function displayCategories(categories) {
+
+        const container =
+            document.getElementById("categories");
+
+        container.innerHTML = "";
+
+
+        if (categories.length === 0) {
+
+            container.innerHTML = `
+                <div class="empty-message">
+                    <h3>No categories found</h3>
+                    <p>Add a category to get started.</p>
+                </div>
+            `;
+
+            return;
+        }
+
+
+        categories.forEach(category => {
+
+            container.innerHTML += `
+
+                <div class="category-card">
+
+                    <div class="category-id">
+                        Category ID: ${category.id}
+                    </div>
+
+                    <h3>📂 ${category.name}</h3>
+
+                    <div class="button-group">
+
+                        <button
+                            class="edit-btn"
+                            onclick="editCategory(${category.id})">
+                            ✏️ Edit
+                        </button>
+
+                        <button
+                            class="delete-btn"
+                            onclick="deleteCategory(${category.id})">
+                            🗑️ Delete
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+        });
+    }
+
+
+    // Show form
+    function showAddForm() {
+
+        document.getElementById("addForm")
+            .style.display = "block";
+
+        document.getElementById("categoryName")
+            .focus();
+    }
+
+
+    // Hide form
+    function hideAddForm() {
+
+        document.getElementById("addForm")
+            .style.display = "none";
+
+        document.getElementById("categoryName")
+            .value = "";
+    }
+
+
+    // Add category
+    function addCategory() {
+
+        const name =
+            document.getElementById("categoryName")
+                .value
+                .trim();
+
+
+        if (!name) {
+
+            alert("Please enter a category name.");
+
+            return;
+        }
+
+
+        fetch("/categories", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                name: name
+            })
+
+        })
+
+        .then(response => response.json())
+
+        .then(category => {
+
+            alert("Category added successfully! 🎉");
+
+            hideAddForm();
+
+            loadCategories();
+
+        })
+
+        .catch(error => {
+
+            console.error("Error:", error);
+
+            alert("Could not add category.");
+
+        });
+    }
+
+
+    // Edit category
+    function editCategory(id) {
+
+        const category =
+            allCategories.find(c => c.id === id);
+
+
+        if (!category) {
+            return;
+        }
+
+
+        const newName =
+            prompt(
+                "Enter new category name:",
+                category.name
+            );
+
+
+        if (newName === null) {
+            return;
+        }
+
+
+        if (!newName.trim()) {
+
+            alert("Category name cannot be empty.");
+
+            return;
+        }
+
+
+        fetch("/categories/" + id, {
+
+            method: "PUT",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                name: newName.trim()
+            })
+
+        })
+
+        .then(response => response.json())
+
+        .then(updatedCategory => {
+
+            alert("Category updated successfully! ✅");
+
+            loadCategories();
+
+        })
+
+        .catch(error => {
+
+            console.error("Error:", error);
+
+            alert("Could not update category.");
+
+        });
+    }
+
+
+    // Delete category
+    function deleteCategory(id) {
+
+        const category =
+            allCategories.find(c => c.id === id);
+
+
+        if (!category) {
+            return;
+        }
+
+
+        const confirmed =
+            confirm(
+                `Are you sure you want to delete "${category.name}"?`
+            );
+
+
+        if (!confirmed) {
+            return;
+        }
+
+
+        fetch("/categories/" + id, {
+
+            method: "DELETE"
+
+        })
+
+        .then(() => {
+
+            alert("Category deleted successfully! 🗑️");
+
+            loadCategories();
+
+        })
+
+        .catch(error => {
+
+            console.error("Error:", error);
+
+            alert("Could not delete category.");
+
+        });
+    }
+
+
+    // Search
+    function searchCategories() {
+
+        const searchText =
+            document.getElementById("searchInput")
+                .value
+                .toLowerCase()
+                .trim();
+
+
+        const filtered =
+            allCategories.filter(category =>
+                category.name
+                    .toLowerCase()
+                    .includes(searchText)
+            );
+
+
+        displayCategories(filtered);
+    }
+
+
+    // Load categories when page opens
+    loadCategories();
+
+</script>
+
+</body>
+</html>

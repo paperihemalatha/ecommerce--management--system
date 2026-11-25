@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Orders - E-Commerce Management System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        .header {
+            background: #1f2937;
+            color: white;
+            padding: 20px 40px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .header p {
+            margin: 6px 0 15px;
+            color: #d1d5db;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .navigation a {
+            color: white;
+            text-decoration: none;
+            background: #374151;
+            padding: 9px 15px;
+            border-radius: 6px;
+        }
+
+        .navigation a:hover {
+            background: #4b5563;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .top-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .top-section h2 {
+            margin: 0;
+        }
+
+        .order-count {
+            color: #777;
+            margin-top: 5px;
+        }
+
+        .add-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .add-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .form-box {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #ddd;
+            margin-bottom: 25px;
+        }
+
+        .form-box h3 {
+            margin-top: 0;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .save-btn {
+            background: #16a34a;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .cancel-btn {
+            background: #6b7280;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+            margin-left: 5px;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .orders {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .order-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        .order-card h3 {
+            margin: 0 0 10px;
+            color: #1f2937;
+        }
+
+        .order-id {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .order-info {
+            margin: 8px 0;
+            color: #555;
+        }
+
+        .total-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #16a34a;
+            margin: 15px 0;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: bold;
+            background: #e5e7eb;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .edit-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .edit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+
+        .empty-message {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            color: #777;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                padding: 20px;
+            }
+
+            .container {
+                margin: 25px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+
+    <h1>🛒 E-Commerce Management System</h1>
+
+    <p>Order Management</p>
+
+    <div class="navigation">
+        <a href="/dashboard">🏠 Dashboard</a>
+        <a href="/">📦 Products</a>
+        <a href="/categories-page">📂 Categories</a>
+        <a href="/customers.html">👥 Customers</a>
+        <a href="/orders.html">🛒 Orders</a>
+    </div>
+
+</div>
+
+
+<div class="container">
+
+    <div class="top-section">
+
+        <div>
+            <h2>Orders</h2>
+
+            <div class="order-count">
+                Total Orders:
+                <strong id="orderCount">0</strong>
+            </div>
+        </div>
+
+        <button class="add-btn" onclick="showAddForm()">
+            ➕ Add Order
+        </button>
+
+    </div>
+
+
+    <!-- Add Order Form -->
+
+    <div class="form-box" id="addForm">
+
+        <h3>Add New Order</h3>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label>Customer Name</label>
+
+                <input
+                        type="text"
+                        id="customerName"
+                        placeholder="Enter customer name">
+            </div>
+
+            <div class="form-group">
+                <label>Product Name</label>
+
+                <input
+                        type="text"
+                        id="productName"
+                        placeholder="Enter product name">
+            </div>
+
+        </div>
+
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label>Quantity</label>
+
+                <input
+                        type="number"
+                        id="quantity"
+                        placeholder="Enter quantity"
+                        min="1">
+            </div>
+
+            <div class="form-group">
+                <label>Total Price (₹)</label>
+
+                <input
+                        type="number"
+                        id="totalPrice"
+                        placeholder="Enter total price"
+                        min="0">
+            </div>
+
+            <div class="form-group">
+                <label>Status</label>
+
+                <select id="status">
+                    <option value="Pending">Pending</option>
+                    <option value="Processing">Processing</option>
+                    <option value="Shipped">Shipped</option>
+                    <option value="Delivered">Delivered</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+
+        </div>
+
+
+        <div class="form-row">
+
+            <div class="form-group">
+
+                <label>Order Date</label>
+
+                <input
+                        type="date"
+                        id="orderDate">
+
+            </div>
+
+        </div>
+
+
+        <button class="save-btn" onclick="addOrder()">
+            Save Order
+        </button>
+
+        <button class="cancel-btn" onclick="hideAddForm()">
+            Cancel
+        </button>
+
+    </div>
+
+
+    <!-- Search -->
+
+    <div class="search-box">
+
+        <input
+                type="text"
+                id="searchInput"
+                placeholder="🔍 Search orders..."
+                oninput="searchOrders()">
+
+    </div>
+
+
+    <!-- Orders -->
+
+    <div id="orders" class="orders"></div>
+
+</div>
+
+
+<script>
+
+    let allOrders = [];
+
+
+    // Set today's date
+    document.getElementById("orderDate").value =
+        new Date().toISOString().split("T")[0];
+
+
+    // Load orders
+    function loadOrders() {
+
+        fetch("/orders")
+
+            .then(response => response.json())
+
+            .then(orders => {
+
+                allOrders = orders;
+
+                document.getElementById("orderCount")
+                    .textContent = orders.length;
+
+                displayOrders(orders);
+
+            })
+
+            .catch(error => {
+
+                console.error("Error loading orders:", error);
+
+            });
+    }
+
+
+    // Display orders
+    function displayOrders(orders) {
+
+        const container =
+            document.getElementById("orders");
+
+        container.innerHTML = "";
+
+
+        if (orders.length === 0) {
+
+            container.innerHTML = `
+                <div class="empty-message">
+                    <h3>No orders found</h3>
+                    <p>Add an order to get started.</p>
+                </div>
+            `;
+
+            return;
+        }
+
+
+        orders.forEach(order => {
+
+            container.innerHTML += `
+
+                <div class="order-card">
+
+                    <div class="order-id">
+                        Order ID: ${order.id}
+                    </div>
+
+                    <h3>🛒 ${order.productName}</h3>
+
+                    <div class="order-info">
+                        👤 Customer:
+                        <strong>${order.customerName}</strong>
+                    </div>
+
+                    <div class="order-info">
+                        🔢 Quantity:
+                        ${order.quantity}
+                    </div>
+
+                    <div class="total-price">
+                        ₹${Number(order.totalPrice)
+                            .toLocaleString("en-IN")}
+                    </div>
+
+                    <div class="order-info">
+                        📅 Order Date:
+                        ${order.orderDate}
+                    </div>
+
+                    <div class="order-info">
+                        Status:
+                        <span class="status">
+                            ${order.status}
+                        </span>
+                    </div>
+
+                    <div class="button-group">
+
+                        <button
+                            class="edit-btn"
+                            onclick="editOrder(${order.id})">
+                            ✏️ Edit
+                        </button>
+
+                        <button
+                            class="delete-btn"
+                            onclick="deleteOrder(${order.id})">
+                            🗑️ Delete
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+        });
+    }
+
+
+    // Show form
+    function showAddForm() {
+
+        document.getElementById("addForm")
+            .style.display = "block";
+
+        document.getElementById("customerName")
+            .focus();
+    }
+
+
+    // Hide form
+    function hideAddForm() {
+
+        document.getElementById("addForm")
+            .style.display = "none";
+
+        document.getElementById("customerName").value = "";
+        document.getElementById("productName").value = "";
+        document.getElementById("quantity").value = "";
+        document.getElementById("totalPrice").value = "";
+        document.getElementById("status").value = "Pending";
+
+        document.getElementById("orderDate").value =
+            new Date().toISOString().split("T")[0];
+    }
+
+
+    // Add order
+    function addOrder() {
+
+        const customerName =
+            document.getElementById("customerName")
+                .value.trim();
+
+        const productName =
+            document.getElementById("productName")
+                .value.trim();
+
+        const quantity =
+            Number(document.getElementById("quantity").value);
+
+        const totalPrice =
+            Number(document.getElementById("totalPrice").value);
+
+        const status =
+            document.getElementById("status").value;
+
+        const orderDate =
+            document.getElementById("orderDate").value;
+
+
+        if (!customerName) {
+
+            alert("Please enter customer name.");
+
+            return;
+        }
+
+
+        if (!productName) {
+
+            alert("Please enter product name.");
+
+            return;
+        }
+
+
+        if (!quantity || quantity <= 0) {
+
+            alert("Please enter a valid quantity.");
+
+            return;
+        }
+
+
+        if (totalPrice < 0 || isNaN(totalPrice)) {
+
+            alert("Please enter a valid total price.");
+
+            return;
+        }
+
+
+        if (!orderDate) {
+
+            alert("Please select an order date.");
+
+            return;
+        }
+
+
+        fetch("/orders", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                customerName: customerName,
+
+                productName: productName,
+
+                quantity: quantity,
+
+                totalPrice: totalPrice,
+
+                status: status,
+
+                orderDate: orderDate
+
+            })
+
+        })
+
+        .then(response => response.json())
+
+        .then(order => {
+
+            alert("Order added successfully! 🎉");
+
+            hideAddForm();
+
+            loadOrders();
+
+        })
+
+        .catch(error => {
+
+            console.error("Error:", error);
+
+            alert("Could not add order.");
+
+        });
+    }
+
+
+    // Edit order
+    function editOrder(id) {
+
+        const order =
+            allOrders.find(o => o.id === id);
+
+
+        if (!order) {
+            return;
+        }
+
+
+        const newCustomer =
+            prompt(
+                "Enter customer name:",
+                order.customerName
+            );
+
+
+        if (newCustomer === null) {
+            return;
+        }
+
+
+        const newProduct =
+            prompt(
+                "Enter product name:",
+                order.productName
+            );
+
+
+        if (newProduct === null) {
+            return;
+        }
+
+
+        const newQuantity =
+            prompt(
+                "Enter quantity:",
+                order.quantity
+            );
+
+
+        if (newQuantity === null) {
+            return;
+        }
+
+
+        const newPrice =
+            prompt(
+                "Enter total price:",
+                order.totalPrice
+            );
+
+
+        if (newPrice === null) {
+            return;
+        }
+
+
+        const newStatus =
+            prompt(
+                "Enter status:",
+                order.status
+            );
+
+
+        if (newStatus === null) {
+            return;
+        }
+
+
+        const newDate =
+            prompt(
+                "Enter order date (YYYY-MM-DD):",
+                order.orderDate
+            );
+
+
+        if (newDate === null) {
+            return;
+        }
+
+
+        if (!newCustomer.trim() ||
+            !newProduct.trim()) {
+
+            alert("Customer and product are required.");
+
+            return;
+        }
+
+
+        if (Number(newQuantity) <= 0) {
+
+            alert("Quantity must be greater than zero.");
+
+            return;
+        }
+
+
+        if (Number(newPrice) < 0) {
+
+            alert("Price cannot be negative.");
+
+            return;
+        }
+
+
+        fetch("/orders/" + id, {
+
+            method: "PUT",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                customerName: newCustomer.trim(),
+
+                productName: newProduct.trim(),
+
+                quantity: Number(newQuantity),
+
+                totalPrice: Number(newPrice),
+
+                status: newStatus.trim(),
+
+                orderDate: newDate
+
+            })
+
+        })
+
+        .then(response => response.json())
+
+        .then(updatedOrder => {
+
+            alert("Order updated successfully! ✅");
+
+            loadOrders();
+
+        })
+
+        .catch(error => {
+
+            console.error("Error:", error);
+
+            alert("Could not update order.");
+
+        });
+    }
+
+
+    // Delete order
+    function deleteOrder(id) {
+
+        const order =
+            allOrders.find(o => o.id === id);
+
+
+        if (!order) {
+            return;
+        }
+
+
+        const confirmed =
+            confirm(
+                `Are you sure you want to delete Order #${order.id}?`
+            );
+
+
+        if (!confirmed) {
+            return;
+        }
+
+
+        fetch("/orders/" + id, {
+
+            method: "DELETE"
+
+        })
+
+        .then(() => {
+
+            alert("Order deleted successfully! 🗑️");
+
+            loadOrders();
+
+        })
+
+        .catch(error => {
+
+            console.error("Error:", error);
+
+            alert("Could not delete order.");
+
+        });
+    }
+
+
+    // Search orders
+    function searchOrders() {
+
+        const searchText =
+            document.getElementById("searchInput")
+                .value
+                .toLowerCase()
+                .trim();
+
+
+        const filteredOrders =
+            allOrders.filter(order =>
+
+                order.customerName
+                    .toLowerCase()
+                    .includes(searchText)
+
+                ||
+
+                order.productName
+                    .toLowerCase()
+                    .includes(searchText)
+
+                ||
+
+                order.status
+                    .toLowerCase()
+                    .includes(searchText)
+
+            );
+
+
+        displayOrders(filteredOrders);
+    }
+
+
+    // Load orders when page opens
+    loadOrders();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+PUT http://localhost:8080/products/2
+Content-Type: application/json
+
+{
+  "name": "Gaming Laptop",
+  "price": 75000
+}

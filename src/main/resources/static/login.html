@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Login</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #333;
+        }
+
+        header {
+            padding: 20px 40px;
+            background: #1f2937;
+            color: white;
+        }
+
+        main {
+            max-width: 420px;
+            margin: 40px auto;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #ddd;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+        }
+
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            margin-top: 6px;
+            padding: 10px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            border: 0;
+            border-radius: 5px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+        }
+
+        #message {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <h1>🛒 E-Commerce Store</h1>
+</header>
+
+<main>
+    <h2>Customer Login</h2>
+
+    <form id="loginForm">
+        <label for="email">Email</label>
+        <input id="email" type="email" required>
+
+        <label for="password">Password</label>
+        <input id="password" type="password" required>
+
+        <button type="submit">Log In</button>
+    </form>
+
+    <p id="message"></p>
+</main>
+
+<script>
+    document.getElementById("loginForm").addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const message = document.getElementById("message");
+
+        try {
+            const response = await fetch("/customers/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: document.getElementById("email").value.trim(),
+                    password: document.getElementById("password").value
+                })
+            });
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.detail || result.message || "Email or password is incorrect.");
+            }
+
+            message.style.color = "green";
+            message.textContent = "Welcome, " + result.name + "! Login successful.";
+
+            // Save the logged-in customer's details in this browser.
+            localStorage.setItem("customerId", result.customerId);
+            localStorage.setItem("customerName", result.name);
+            setTimeout(() => {
+    window.location.href = "/shop.html";
+}, 1200);
+        } catch (error) {
+            message.style.color = "red";
+            message.textContent = error.message;
+        }
+    });
+</script>
+</body>
+</html>
